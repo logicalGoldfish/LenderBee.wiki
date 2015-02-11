@@ -1,0 +1,6 @@
+#Hack Reactor 22, Logical Goldfish Thesis Project
+
+[Google Group](https://groups.google.com/forum/#!forum/logicalgoldfish)
+
+[Google Drive](https://drive.google.com/folderview?id=0B0bAq-RgZkFIOG9pcElsaUx4aFU&usp=sharing_eid)
+
