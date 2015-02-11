@@ -1,4 +1,4 @@
-#Hack Reactor 22, Logical Goldfish Thesis Project
+Logical Goldfish Thesis Project
 
 [Google Group](https://groups.google.com/forum/#!forum/logicalgoldfish)
 
