@@ -4,3 +4,5 @@
 
 [Google Drive](https://drive.google.com/folderview?id=0B0bAq-RgZkFIOG9pcElsaUx4aFU&usp=sharing_eid)
 
+[Slack](https://logical-goldfish.slack.com/)
+
