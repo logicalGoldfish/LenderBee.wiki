@@ -15,3 +15,5 @@ Create LenderBee database
 ```bash
 mysql -u root
 mysql> create database LenderBee;
+```
+Now you can run the gulpfile successfully!
