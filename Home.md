@@ -8,4 +8,10 @@
 
 ## Getting database to work
 Start MySQL server
+
 `mysql.server start`
+
+Create LenderBee database
+```bash
+mysql -u root
+mysql> create database LenderBee;
