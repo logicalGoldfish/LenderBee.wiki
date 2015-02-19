@@ -6,3 +6,6 @@
 
 [Slack](https://logical-goldfish.slack.com/)
 
+## Getting database to work
+Start MySQL server
+`mysql.server start`
