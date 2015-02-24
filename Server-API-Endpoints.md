@@ -46,8 +46,18 @@ Create a new message<br>
 Retrieve all of a user's messages<br>
 :user = username
 
-#Not
-	app.post('/api/notifications/:item/:borrower', notifications.create);
-	// app.get('/api/notifications/:user', notifications.getByUser);
-	app.delete('/api/notifications/accept/:item/:borrower', notifications.acceptRequest); //--> delete all notifications for an item
-	app.delete('/api/notifications/reject/:borrower/:item', notifications.rejectRequest);	
+#Notifications Endpoints
+###/api/notifications/:item/:borrower - POST <br>
+Create a notification when a borrower requests an item
+:item = item_id
+:borrower = username
+
+###/api/notifications/accept/:item/:borrower - DELETE <br>
+Delete all instances of an item request when a lender accepts a request
+:item = item_id<br>
+:borrower = borrower_id
+
+###/api/notifications/reject/:borrower/:item - DELETE <br>
+Delete all instances of a user's request when a lender rejects a request
+:borrower = borrower_id
+:item = item_id
