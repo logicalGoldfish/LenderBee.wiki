@@ -11,9 +11,11 @@ Retrieve information about a single user
 
 ##Reviews Endpoints
 ###/api/reviews/:user - POST
+Create a review for a user
 :user = user_id
 
 ###/api/reviews/user/:user - GET
+Fetch user reviews
 :user = user_id
 
 
