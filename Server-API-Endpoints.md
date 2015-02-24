@@ -26,18 +26,27 @@ Create a new item for a user<br>
 :user = username
 
 ###/api/items/city/:user/:title - GET
+Search for items by user's city<br>
+:user = username<br>
+:title = title
+
 ###/api/items/return/:itemsId  - PUT
+Return an item by updating it's borrowed and borrower_id field<br>
+:itemsId = item_id
 
 
-	//API routes for messages (can amend as we decide what we need)
+#Messages Endpoints
 
+###/api/messages/:from/:to - POST
+Create a new message<br>
+:from = username (current user) <br>
+:to = username (recipient)
 
-	app.post('/api/messages/:from/:to', messages.create); //WORKS
-	app.get('/api/messages/:user', messages.getMessages); //WORKS
+###/api/messages/:user - GET
+Retrieve all of a user's messages<br>
+:user = username
 
-
-	//API routes for notifications (can amend as we decide what we need)
-  //very serious mismatch between what i'm writing and what may be expected on front-end
+#Not
 	app.post('/api/notifications/:item/:borrower', notifications.create);
 	// app.get('/api/notifications/:user', notifications.getByUser);
 	app.delete('/api/notifications/accept/:item/:borrower', notifications.acceptRequest); //--> delete all notifications for an item
