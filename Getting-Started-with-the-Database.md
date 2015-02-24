@@ -2,10 +2,10 @@ Getting database to work
 
 Start MySQL server
 
-mysql.server start
+<code>mysql.server start</code>
 
 Create LenderBee database
 
-mysql -u root
-mysql> create database LenderBee;
+<code>mysql -u root</code>
+<code>mysql> create database LenderBee;</code>
 Now you can run the gulpfile successfully!
