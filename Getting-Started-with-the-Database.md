@@ -1,4 +1,4 @@
-Getting database to work
+##Getting database to work
 
 Start MySQL server
 
