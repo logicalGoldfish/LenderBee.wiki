@@ -1,20 +1,20 @@
-##User Endpoints
-###/api/users/signup
-####Sign up a user, no information required to append to url
+#User Endpoints
 
-###/api/users/:user
-####Retrieve information about a single user
-:user is the user_id 
+###/api/users/signup - POST
+Sign up a user, no information required to append to url
+
+###/api/users/:user - GET
+Retrieve information about a single user
+:user = user_id 
 
 
 
 ##Reviews Endpoints
+###/api/reviews/:user - POST
+:user = user_id
 
-###/api/reviews/:user
-:user is the user_id
-
-###/api/reviews/user/:user
-:user is the user_id
+###/api/reviews/user/:user - GET
+:user = user_id
 
 
 
