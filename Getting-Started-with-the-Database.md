@@ -6,6 +6,6 @@ Start MySQL server
 
 Create LenderBee database
 
-<code>mysql -u root</code>
+<code>mysql -u root</code><br>
 <code>mysql> create database LenderBee;</code>
 Now you can run the gulpfile successfully!
