@@ -48,8 +48,8 @@ Retrieve all of a user's messages<br>
 
 #Notifications Endpoints
 ###/api/notifications/:item/:borrower - POST <br>
-Create a notification when a borrower requests an item
-:item = item_id
+Create a notification when a borrower requests an item <br>
+:item = item_id<br>
 :borrower = username
 
 ###/api/notifications/accept/:item/:borrower - DELETE <br>
@@ -58,6 +58,6 @@ Delete all instances of an item request when a lender accepts a request
 :borrower = borrower_id
 
 ###/api/notifications/reject/:borrower/:item - DELETE <br>
-Delete all instances of a user's request when a lender rejects a request
-:borrower = borrower_id
+Delete all instances of a user's request when a lender rejects a request <br>
+:borrower = borrower_id <br>
 :item = item_id
