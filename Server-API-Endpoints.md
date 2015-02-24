@@ -4,28 +4,29 @@
 Sign up a user, no information required to append to url
 
 ###/api/users/:user - GET
-Retrieve information about a single user
+Retrieve information about a single user<br>
 :user = user_id 
 
 
 
-##Reviews Endpoints
+#Reviews Endpoints
 ###/api/reviews/:user - POST
-Create a review for a user
+Create a review for a user<br>
 :user = user_id
 
 ###/api/reviews/user/:user - GET
-Fetch user reviews
+Fetch user reviews<br>
 :user = user_id
 
 
+#Items Endpoints
 
+###/api/items/:user - POST
+Create a new item for a user<br>
+:user = username
 
-	//API routes for items (can amend as we decide what we need)
-
-	app.post('/api/items/:user', items.create); //WORKS
-	app.get('/api/items/city/:user/:title', items.searchItemByCity); //WORKS
-	app.put('/api/items/return/:itemsId', items.returnItem); //WORKS --itemsId is the id of the item being returned
+###/api/items/city/:user/:title - GET
+###/api/items/return/:itemsId  - PUT
 
 
 	//API routes for messages (can amend as we decide what we need)
