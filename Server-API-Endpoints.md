@@ -1,9 +1,10 @@
 ##User Endpoints
 ###/api/users/signup
-Sign up a user, no information required to append to url
+####Sign up a user, no information required to append to url
 
 ###/api/users/:user
-:user is the user_id
+####Retrieve information about a single user
+:user is the user_id 
 
 
 
@@ -14,6 +15,8 @@ Sign up a user, no information required to append to url
 
 ###/api/reviews/user/:user
 :user is the user_id
+
+
 
 
 	//API routes for items (can amend as we decide what we need)
