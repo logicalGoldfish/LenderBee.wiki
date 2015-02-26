@@ -27,12 +27,12 @@ Create a new item for a user<br>
 
 ###/api/items/city/:user/:title - GET
 Search for items by user's city<br>
-:user = username<br>
+:user = id --> This is the id auto-assigned by the database<br>
 :title = title
 
 ###/api/items/return/:itemsId  - PUT
 Return an item by updating it's borrowed and borrower_id field<br>
-:itemsId = item_id
+:itemsId = item_id --> This is the id auto-assigned by the database
 
 
 #Messages Endpoints
