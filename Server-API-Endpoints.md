@@ -23,7 +23,7 @@ Fetch user reviews<br>
 
 ###/api/items/:user - POST
 Create a new item for a user<br>
-:user = username
+:user = id --> This is the id auto-assigned by the database
 
 ###/api/items/city/:user/:title - GET
 Search for items by user's city<br>
