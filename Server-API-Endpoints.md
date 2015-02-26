@@ -37,14 +37,14 @@ Return an item by updating it's borrowed and borrower_id field<br>
 
 #Messages Endpoints
 
-###/api/messages/:from/:to - POST
+###/api/messages/:fromId/:toId - POST
 Create a new message<br>
-:from = username (current user) <br>
-:to = username (recipient)
+:from = --> current user's Id This is the id auto-assigned by the database <br>
+:to = recipient user Id  This is the id auto-assigned by the database(recipient)
 
-###/api/messages/:user - GET
+###/api/messages/:userId - GET
 Retrieve all of a user's messages<br>
-:user = username
+:user = userId This is the id auto-assigned by the database
 
 #Notifications Endpoints
 ###/api/notifications/:item/:borrower - POST <br>
