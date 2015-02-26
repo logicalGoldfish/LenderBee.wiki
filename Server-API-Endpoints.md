@@ -39,8 +39,8 @@ Return an item by updating it's borrowed and borrower_id field<br>
 
 ###/api/messages/:fromId/:toId - POST
 Create a new message<br>
-:from = --> current user's Id This is the id auto-assigned by the database <br>
-:to = recipient user Id  This is the id auto-assigned by the database(recipient)
+:fromId = --> current user's Id This is the id auto-assigned by the database <br>
+:toId = recipient user Id  This is the id auto-assigned by the database(recipient)
 
 ###/api/messages/:userId - GET
 Retrieve all of a user's messages<br>
