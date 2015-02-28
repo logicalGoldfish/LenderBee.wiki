@@ -60,6 +60,7 @@ Create a notification when a borrower requests an item <br>
 ####Controller - notifications.create
 Response is the newly created notification. Duplicate notifications cannot be created.
 Referenced item IDs and user IDs must be present in their respective tables.
+Example response:
 ```Javascript
 {
     "id": 6,
@@ -69,6 +70,86 @@ Referenced item IDs and user IDs must be present in their respective tables.
     "createdAt": "2015-02-28T22:15:54.000Z"
 }
 ```
+
+###/api/notifications/:userId - GET <br />
+Gets all items and the users that have requested the items owned by the user logged in <br />
+:userId = primary key id of user logged in <br/>
+####Controller - notifications.getByUser
+Response is an array of all items owned by the user. Nested under each item is a parameter `Users` that is an array containing all users requesting that item.
+Example response:
+```Javascript
+[
+    {
+        "id": 1,
+        "title": "headphones",
+        "description": "These are my brand new headphones. They sounds real good.",
+        "beebucks": 2000,
+        "borrowed": false,
+        "city": null,
+        "street": null,
+        "state": null,
+        "country": null,
+        "imageurl": null,
+        "createdAt": "2015-02-28T22:35:44.000Z",
+        "updatedAt": "2015-02-28T22:35:44.000Z",
+        "borrower_id": null,
+        "lender_id": 1,
+        "Users": [
+            {
+                "id": 5,
+                "fbid": null,
+                "username": "vijay",
+                "firstname": "Vijay",
+                "lastname": "Ram",
+                "fbprofile": null,
+                "rating": 0,
+                "beebucks": 20,
+                "city": null,
+                "state": null,
+                "street": null,
+                "country": null,
+                "zipcode": null,
+                "fbpicture": null,
+                "createdAt": "2015-02-28T22:35:38.000Z",
+                "updatedAt": "2015-02-28T22:35:38.000Z",
+                "Notification": {
+                    "id": 1,
+                    "createdAt": "2015-02-28T22:56:41.000Z",
+                    "updatedAt": "2015-02-28T22:56:41.000Z",
+                    "UserId": 5,
+                    "ItemId": 1
+                }
+            },
+            {
+                "id": 2,
+                "fbid": null,
+                "username": "matt",
+                "firstname": "Matt",
+                "lastname": "Polland",
+                "fbprofile": null,
+                "rating": 0,
+                "beebucks": 20,
+                "city": null,
+                "state": null,
+                "street": null,
+                "country": null,
+                "zipcode": null,
+                "fbpicture": null,
+                "createdAt": "2015-02-28T22:35:30.000Z",
+                "updatedAt": "2015-02-28T22:35:30.000Z",
+                "Notification": {
+                    "id": 4,
+                    "createdAt": "2015-02-28T23:38:47.000Z",
+                    "updatedAt": "2015-02-28T23:38:47.000Z",
+                    "UserId": 2,
+                    "ItemId": 1
+                }
+            }
+        ]
+    }
+]
+```
+
 
 ###/api/notifications/accept/:item/:borrower - DELETE <br>
 Delete all instances of an item request when a lender accepts a request
