@@ -6,7 +6,7 @@ Sign up a user, no information required to append to url
 ###/api/users/test - GET
 checks whether a user is in the database, requires user id in req
 
-###/api/users/:user - GET
+###/api/users/:userID - GET
 Retrieve information about a single user<br>
 :user = user_id 
 
