@@ -53,10 +53,22 @@ Retrieve all of a user's messages<br>
 :user = userId This is the id auto-assigned by the database
 
 #Notifications Endpoints
-###/api/notifications/:item/:borrower - POST <br>
+###/api/notifications/:itemId/:borrowerId - POST <br>
 Create a notification when a borrower requests an item <br>
-:item = item_id<br>
-:borrower = username
+:itemId = primary key id of item<br>
+:borrowerId = primary key of borrower<br>
+####Controller - notifications.create
+Response is the newly created notification. Duplicate notifications cannot be created.
+Referenced item IDs and user IDs must be present in their respective tables.
+```Javascript
+{
+    "id": 6,
+    "itemreq_id": "1",
+    "userreq_id": "5",
+    "updatedAt": "2015-02-28T22:15:54.000Z",
+    "createdAt": "2015-02-28T22:15:54.000Z"
+}
+```
 
 ###/api/notifications/accept/:item/:borrower - DELETE <br>
 Delete all instances of an item request when a lender accepts a request
