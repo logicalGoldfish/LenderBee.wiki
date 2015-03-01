@@ -51,6 +51,9 @@ Create a new message<br>
 ###/api/messages/:userId - GET
 Retrieve all of a user's messages<br>
 :user = userId This is the id auto-assigned by the database
+####Controller
+```Javascript
+```
 
 #Notifications Endpoints
 ###/api/notifications/:itemId/:borrowerId - POST <br>
