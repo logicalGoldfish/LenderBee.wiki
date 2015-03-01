@@ -152,7 +152,7 @@ Example response:
 
 
 ###/api/notifications/accept/:itemId/:borrowerId - DELETE <br>
-Delete all instances of an item request when a lender accepts a request and changes `borrower_id` attribute of item to the accepted requestor.
+Delete all instances of an item request when a lender accepts a request and changes `borrower_id` attribute of item to the accepted requestor.<br/>
 :itemId = item_id<br>
 :borrowerId = borrower_id<br/>
 ####Controller - notifications.acceptRequest
