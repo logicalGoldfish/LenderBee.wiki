@@ -50,9 +50,59 @@ Create a new message<br>
 
 ###/api/messages/:userId - GET
 Retrieve all of a user's messages<br>
-:user = userId This is the id auto-assigned by the database
-####Controller
+:userId = primary key id of user
+
+####Controller - messages.getMessages
+Response is an array of all messages sent by or sent to the user. Nested under each message are the keys `to` and `from` that contains the users' information.
+
+Example response:
 ```Javascript
+[
+    {
+        "id": 1,
+        "message": "hello what are u doin",
+        "createdAt": "2015-03-01T22:22:22.000Z",
+        "updatedAt": "2015-03-01T22:22:22.000Z",
+        "to_id": 2,
+        "from_id": 3,
+        "to": {
+            "id": 2,
+            "fbid": null,
+            "username": "matt",
+            "firstname": "Matt",
+            "lastname": "Polland",
+            "fbprofile": null,
+            "rating": 0,
+            "beebucks": 20,
+            "city": null,
+            "state": null,
+            "street": null,
+            "country": null,
+            "zipcode": null,
+            "fbpicture": null,
+            "createdAt": "2015-02-28T22:35:30.000Z",
+            "updatedAt": "2015-02-28T22:35:30.000Z"
+        },
+        "from": {
+            "id": 3,
+            "fbid": null,
+            "username": "christine",
+            "firstname": "Christine",
+            "lastname": "Lee",
+            "fbprofile": null,
+            "rating": 0,
+            "beebucks": 20,
+            "city": null,
+            "state": null,
+            "street": null,
+            "country": null,
+            "zipcode": null,
+            "fbpicture": null,
+            "createdAt": "2015-02-28T22:35:31.000Z",
+            "updatedAt": "2015-02-28T22:35:31.000Z"
+        }
+    }
+]
 ```
 
 #Notifications Endpoints
