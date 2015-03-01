@@ -151,10 +151,13 @@ Example response:
 ```
 
 
-###/api/notifications/accept/:item/:borrower - DELETE <br>
-Delete all instances of an item request when a lender accepts a request
-:item = item_id<br>
-:borrower = borrower_id
+###/api/notifications/accept/:itemId/:borrowerId - DELETE <br>
+Delete all instances of an item request when a lender accepts a request and changes `borrower_id` attribute of item to the accepted requestor.
+:itemId = item_id<br>
+:borrowerId = borrower_id<br/>
+####Controller - notifications.acceptRequest
+Response is a success message.
+
 
 ###/api/notifications/reject/:borrower/:item - DELETE <br>
 Delete all instances of a user's request when a lender rejects a request <br>
