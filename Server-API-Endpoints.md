@@ -363,10 +363,14 @@ Example response:
 
 ###/api/notifications/accept/:itemId/:borrowerId - DELETE <br>
 Delete all instances of an item request when a lender accepts a request and changes `borrower_id` attribute of item to the accepted requestor.<br/>
+The price of the item is deducted from the borrower and added to the lender.
 :itemId = item_id<br>
 :borrowerId = borrower_id<br/>
 ####Controller - notifications.acceptRequest
-Response is a success message.
+Response is a success message.<br/>
+```javascript
+This item has been updated and borrowed
+```
 
 
 ###/api/notifications/reject/:borrower/:item - DELETE <br>
