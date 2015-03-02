@@ -16,9 +16,43 @@ attaches location information to session
 
 
 #Reviews Endpoints
-###/api/reviews/:user - POST
-Create a review for a user<br>
-:user = user_id
+###/api/reviews/users/:lender_id/:borrower_id - POST
+Create two blank reviews:
+* lender rating the borrower
+* borrower rating the lender/item
+
+:lender_id = primary key of user lending the item<br/>
+:borrower_id = primary key of user borrowing the item<br/>
+`req.body.item_id` = primary key of item that was borrowed<br/>
+
+####Controller - reviews.createPending
+Response is an array of the two blank reviews that were created.
+
+Example response:
+```Javascript
+[
+    {
+        "id": null,
+        "rating": null,
+        "review": null,
+        "createdAt": "2015-03-02T00:52:00.000Z",
+        "updatedAt": "2015-03-02T00:52:00.000Z",
+        "reviewee_id": "4",
+        "reviewer_id": "1",
+        "item_id": "1"
+    },
+    {
+        "id": null,
+        "rating": null,
+        "review": null,
+        "createdAt": "2015-03-02T00:52:00.000Z",
+        "updatedAt": "2015-03-02T00:52:00.000Z",
+        "reviewee_id": "1",
+        "reviewer_id": "4",
+        "item_id": "1"
+    }
+]
+```
 
 ###/api/reviews/user/:user - GET
 Fetch user reviews<br>
