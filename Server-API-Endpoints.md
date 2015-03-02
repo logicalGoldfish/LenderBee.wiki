@@ -54,10 +54,61 @@ Example response:
 ]
 ```
 
-###/api/reviews/user/:user - GET
+###/api/reviews/user/:userId - GET
 Fetch user reviews<br>
-:user = user_id
+:userId = primary key of user<br/>
+####Controller - reviews.getReviews
+Response is an array of all the reviews for the user. Nested is information about the reviewer and the item.
 
+Example response:
+```Javascript
+[
+    {
+        "id": 2,
+        "rating": 5,
+        "review": "This was totally awesome!",
+        "createdAt": "2015-03-02T00:52:00.000Z",
+        "updatedAt": "2015-03-02T00:52:00.000Z",
+        "reviewee_id": 1,
+        "reviewer_id": 4,
+        "item_id": 1,
+        "reviewer": {
+            "id": 4,
+            "fbid": null,
+            "username": "samin",
+            "firstname": "Samin",
+            "lastname": "Sepasi",
+            "fbprofile": null,
+            "rating": 0,
+            "beebucks": 20,
+            "city": null,
+            "state": null,
+            "street": null,
+            "country": null,
+            "zipcode": null,
+            "fbpicture": null,
+            "createdAt": "2015-02-28T22:35:34.000Z",
+            "updatedAt": "2015-02-28T22:35:34.000Z"
+        },
+        "item": {
+            "id": 1,
+            "title": "headphones",
+            "description": "These are my brand new headphones. They sounds real good.",
+            "beebucks": 2000,
+            "borrowed": true,
+            "city": null,
+            "street": null,
+            "state": null,
+            "country": null,
+            "imageurl": null,
+            "createdAt": "2015-02-28T22:35:44.000Z",
+            "updatedAt": "2015-03-01T22:01:11.000Z",
+            "borrower_id": 4,
+            "lender_id": 1
+        }
+    }
+]
+```
 
 #Items Endpoints
 
