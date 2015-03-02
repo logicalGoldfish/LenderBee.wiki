@@ -373,7 +373,12 @@ This item has been updated and borrowed
 ```
 
 
-###/api/notifications/reject/:borrower/:item - DELETE <br>
+###/api/notifications/reject/:itemId/:borrowerId - DELETE <br>
 Delete all instances of a user's request when a lender rejects a request <br>
-:borrower = borrower_id <br>
-:item = item_id
+:borrowerId = borrower_id <br>
+:itemId = item_id
+####Controller - notifications.rejectRequest
+Response is a success message.<br/>
+```javascript
+the users request for the item has been removed
+```
