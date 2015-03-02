@@ -16,14 +16,14 @@ attaches location information to session
 
 
 #Reviews Endpoints
-###/api/reviews/users/:lender_id/:borrower_id - POST
+###/api/reviews/users/:lender_id/:borrower_id/:item_id - POST
 Create two blank reviews:
 * lender rating the borrower
 * borrower rating the lender/item
 
 :lender_id = primary key of user lending the item<br/>
 :borrower_id = primary key of user borrowing the item<br/>
-`req.body.item_id` = primary key of item that was borrowed<br/>
+:item_id = primary key of item that was borrowed<br/>
 
 ####Controller - reviews.createPending
 Response is an array of the two blank reviews that were created.
@@ -89,6 +89,78 @@ Example response:
             "fbpicture": null,
             "createdAt": "2015-02-28T22:35:34.000Z",
             "updatedAt": "2015-02-28T22:35:34.000Z"
+        },
+        "item": {
+            "id": 1,
+            "title": "headphones",
+            "description": "These are my brand new headphones. They sounds real good.",
+            "beebucks": 2000,
+            "borrowed": true,
+            "city": null,
+            "street": null,
+            "state": null,
+            "country": null,
+            "imageurl": null,
+            "createdAt": "2015-02-28T22:35:44.000Z",
+            "updatedAt": "2015-03-01T22:01:11.000Z",
+            "borrower_id": 4,
+            "lender_id": 1
+        }
+    }
+]
+```
+
+###/api/reviews/:reviewId/update - PUT
+Updates the review rating and review, updates reviewee with average rating<br/>
+:reviewId = primary key for review to be updated<br/>
+`req.body.rating` = rating<br/>
+`req.body.review` = review<br/>
+
+####Controller - reviews.updateOne
+Response is an array where the first element is the number of affected rows.
+
+Example response:
+```Javascript
+[1]
+```
+
+###/api/reviews/:userId - GET
+Fetches all pending reviews of the user<br/>
+:userId = primary key of the user<br/>
+
+####Controller - reviews.getPendingReviews
+Response is an array of all pending reviews where the user is the reviewer.
+Nested in the person to be reviewed under `reviewee` and the item associated with the review under `item`.
+
+Example response:
+```Javascript
+[
+    {
+        "id": 2,
+        "rating": null,
+        "review": null,
+        "createdAt": "2015-03-02T00:52:00.000Z",
+        "updatedAt": "2015-03-02T00:52:00.000Z",
+        "reviewee_id": 1,
+        "reviewer_id": 4,
+        "item_id": 1,
+        "reviewee": {
+            "id": 1,
+            "fbid": null,
+            "username": "devin",
+            "firstname": "Devin",
+            "lastname": "Otway",
+            "fbprofile": null,
+            "rating": 0,
+            "beebucks": 20,
+            "city": null,
+            "state": null,
+            "street": null,
+            "country": null,
+            "zipcode": null,
+            "fbpicture": null,
+            "createdAt": "2015-02-28T22:35:28.000Z",
+            "updatedAt": "2015-02-28T22:35:28.000Z"
         },
         "item": {
             "id": 1,
